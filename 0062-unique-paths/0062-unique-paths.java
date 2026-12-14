@@ -7,24 +7,26 @@ class Solution {
         return f(m-1,n-1,dp);
     }
     public static int f(int m, int n, int[][] dp){
-        dp[0][0] = 1;
+        int[] prev = new int[n+1];
         for(int i=0;i<=m;i++){
+            int[] temp = new int[n+1];
             for(int j=0;j<=n;j++){
                 if(i==0 && j==0){
-                    dp[0][0] = 1;
+                    temp[j] = 1;
                 }else{
                     int up = 0;
                     int left = 0;
                     if(i>0){
-                        up = dp[i-1][j];
+                        up = prev[j];
                     }
                     if(j>0){
-                        left = dp[i][j-1];
+                        left = temp[j-1];
                     }
-                    dp[i][j] = up+left;
+                    temp[j] = up+left;
                 }
             }
+            prev = temp;
         }
-        return dp[m][n];
+        return prev[n];
     } 
 }
