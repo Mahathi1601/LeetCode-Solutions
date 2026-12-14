@@ -4,9 +4,9 @@ class Solution {
         for(int i=0;i<m;i++){
             Arrays.fill(dp[i],-1);
         }
-        return f(m-1,n-1,dp);
+        return f(m-1,n-1);
     }
-    public static int f(int m, int n, int[][] dp){
+    public static int f(int m, int n){
         int[] prev = new int[n+1];
         for(int i=0;i<=m;i++){
             int[] temp = new int[n+1];
