@@ -1,24 +1,22 @@
 class Solution {
     public int minimumTotal(List<List<Integer>> triangle) {
         int n = triangle.size();
-        //int m = triangle.get(n-1).size();
-        int[][] dp = new int[n][n];
-        for(int i=0;i<n;i++){
-            Arrays.fill(dp[i],-1);
-        }
-        return f(n,triangle,dp);
+        return f(n,triangle);
     }
-    public static int f(int n , List<List<Integer>> a, int[][] dp){
+    public static int f(int n , List<List<Integer>> a){
+        int[] front = new int[n];
         for(int j=0;j<n;j++){
-            dp[n-1][j] = a.get(n-1).get(j);
+            front[j] = a.get(n-1).get(j);
         }
         for(int i=n-2;i>=0;i--){
+            int[] temp = new int[n];
             for(int j=i;j>=0;j--){
-                int d = a.get(i).get(j) + dp[i+1][j];
-                int dg = a.get(i).get(j) + dp[i+1][j+1];
-                dp[i][j] = Math.min(d,dg);
+                int d = a.get(i).get(j) + front[j];
+                int dg = a.get(i).get(j) + front[j+1];
+                temp[j] = Math.min(d,dg);
             }
+            front = temp;
         }
-        return dp[0][0];
+        return front[0];
     }
 }
