@@ -8,15 +8,17 @@ class Solution {
                 Arrays.fill(dp[i][j],-1);
             }
         }
-        return pickT(grid,n,m,dp);
+        return pickT(grid,n,m);
     }
-    public static int pickT(int[][] a, int n, int m, int[][][] dp){
+    public static int pickT(int[][] a, int n, int m){
+        int[][] front = new int[m][m];
+        int[][] cur = new int[m][m];
         for(int j1=0;j1<m;j1++){
             for(int j2=0;j2<m;j2++){
                 if(j1==j2){
-                    dp[n-1][j1][j2] = a[n-1][j1];
+                    front[j1][j2] = a[n-1][j1];
                 }else{
-                     dp[n-1][j1][j2] = a[n-1][j1]+a[n-1][j2];
+                    front[j1][j2] = a[n-1][j1]+a[n-1][j2];
                 }
             }
         }
@@ -33,17 +35,20 @@ class Solution {
                                 val = a[i][j1]+a[i][j2];
                             }
                             if(j1+d1>=0 && j1+d1<m && j2+d2>=0 && j2+d2<m){
-                                val += dp[i+1][j1+d1][j2+d2];
+                                val += front[j1+d1][j2+d2];
                             }else{
                                 val += (int)-1e8;
                             }
                             maxi = Math.max(maxi,val);
                         }
                     }
-                    dp[i][j1][j2] = maxi;
+                    cur[j1][j2] = maxi;
                 }
             }
+            int[][] temp = front;
+            front = cur;
+            cur = temp;
         }
-        return dp[0][0][m-1];
+        return front[0][m-1];
     }
 }
