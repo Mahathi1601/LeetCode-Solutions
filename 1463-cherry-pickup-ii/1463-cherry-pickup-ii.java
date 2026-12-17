@@ -8,33 +8,42 @@ class Solution {
                 Arrays.fill(dp[i][j],-1);
             }
         }
-        return pickM(0,0,m-1,grid,n,m,dp);
+        return pickT(grid,n,m,dp);
     }
-    public static int pickM(int i, int j1, int j2, int[][] a, int n, int m, int[][][] dp){
-        if(j1<0 || j1>=m || j2<0 || j2>=m){
-            return (int)-1e8;
-        }
-        if(i==n-1){
-            if(j1==j2){
-                return a[i][j1];
-            }else{
-                return a[i][j1]+a[i][j2];
-            }
-        }
-        if(dp[i][j1][j2]!=-1){
-            return dp[i][j1][j2];
-        }
-        int maxi = (int)-1e8;
-        for(int d1=-1;d1<2;d1++){
-            for(int d2=-1;d2<2;d2++){
+    public static int pickT(int[][] a, int n, int m, int[][][] dp){
+        for(int j1=0;j1<m;j1++){
+            for(int j2=0;j2<m;j2++){
                 if(j1==j2){
-                    maxi = Math.max(maxi,a[i][j1]+pickM(i+1,j1+d1,j2+d2,a,n,m,dp));
+                    dp[n-1][j1][j2] = a[n-1][j1];
                 }else{
-                    maxi = Math.max(maxi,a[i][j1]+a[i][j2]+pickM(i+1,j1+d1,j2+d2,a,n,m,dp));
+                     dp[n-1][j1][j2] = a[n-1][j1]+a[n-1][j2];
                 }
             }
         }
-        dp[i][j1][j2] = maxi;
-        return dp[i][j1][j2];
+        for(int i=n-2;i>=0;i--){
+            for(int j1=0;j1<m;j1++){
+                for(int j2=0;j2<m;j2++){
+                    int maxi = (int)-1e8;
+                    for(int d1=-1;d1<2;d1++){
+                        for(int d2=-1;d2<2;d2++){
+                            int val = 0;
+                            if(j1==j2){
+                                val = a[i][j1];
+                            }else{
+                                val = a[i][j1]+a[i][j2];
+                            }
+                            if(j1+d1>=0 && j1+d1<m && j2+d2>=0 && j2+d2<m){
+                                val += dp[i+1][j1+d1][j2+d2];
+                            }else{
+                                val += (int)-1e8;
+                            }
+                            maxi = Math.max(maxi,val);
+                        }
+                    }
+                    dp[i][j1][j2] = maxi;
+                }
+            }
+        }
+        return dp[0][0][m-1];
     }
 }
