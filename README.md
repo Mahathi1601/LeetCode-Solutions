@@ -27,4 +27,12 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | ------- |
 | [0063-unique-paths-ii](https://github.com/Mahathi1601/LeetCode-Solutions/tree/master/0063-unique-paths-ii) |
 | [1463-cherry-pickup-ii](https://github.com/Mahathi1601/LeetCode-Solutions/tree/master/1463-cherry-pickup-ii) |
+## Two Pointers
+|  |
+| ------- |
+| [3884-first-matching-character-from-both-ends](https://github.com/Mahathi1601/LeetCode-Solutions/tree/master/3884-first-matching-character-from-both-ends) |
+## String
+|  |
+| ------- |
+| [3884-first-matching-character-from-both-ends](https://github.com/Mahathi1601/LeetCode-Solutions/tree/master/3884-first-matching-character-from-both-ends) |
 <!---LeetCode Topics End-->
