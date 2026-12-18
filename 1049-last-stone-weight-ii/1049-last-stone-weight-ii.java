@@ -26,10 +26,9 @@ class Solution {
                 if(target>=arr[ind]){
                     take = dp[ind-1][target-arr[ind]]==1; 
                 }
-                dp[ind][target]= (take||notTake)?1:0;
+                dp[ind][target]=(take||notTake)?1:0;
             }
         }
-        //dp[n-1][k]=1;
         int mini = (int)1e9;
         for(int i=0;i<=k/2;i++){
             if(dp[n-1][i]==1){
