@@ -12,26 +12,26 @@ class Solution {
         for(int i=0;i<n;i++){
             Arrays.fill(dp[i],-1);
         }
-        return checkM(nums.length-1,total/2,nums,dp);
+        return checkT(total/2,nums,n,dp);
         
     }
-    public static boolean checkM(int ind , int target, int[] arr, int[][] dp){
-        if(target==0){
-            return true;
+    public static boolean checkT(int k, int[] arr, int n, int[][] dp){
+        for(int i=0;i<n;i++){
+            dp[i][0] = 1;
         }
-        if(ind==0){
-            return arr[0]==target;
+        if(arr[0]<=k){
+            dp[0][arr[0]] = 1;
         }
-        if(dp[ind][target]!=-1){
-            return dp[ind][target]==1;
+        for(int ind=1;ind<n;ind++){
+            for(int target=1;target<=k;target++){
+                boolean notTake = dp[ind-1][target]==1; 
+                boolean take = false;
+                if(target>=arr[ind]){
+                    take = dp[ind-1][target-arr[ind]]==1; 
+                }
+                dp[ind][target]= (take||notTake)?1:0;
+            }
         }
-        boolean notTake = checkM(ind-1, target, arr, dp);
-        boolean take = false;
-        if(target>=arr[ind]){
-            take = checkM(ind-1, target-arr[ind], arr, dp);
-        }
-        boolean ans = take||notTake;
-        dp[ind][target] = ans?1:0;
-        return ans;
+        return dp[n-1][k]==1;
     }
 }
