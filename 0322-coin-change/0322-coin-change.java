@@ -18,6 +18,7 @@ class Solution {
             }
         }
         for(int idx=1;idx<n;idx++){
+            Arrays.fill(cur,(int)1e9);
             for(int t=0;t<=T;t++){
                 int notTake = 0 + prev[t];
                 int take = (int)1e9;
