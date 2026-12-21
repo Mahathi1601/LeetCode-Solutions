@@ -5,22 +5,25 @@ class Solution {
         for(int i=0;i<n;i++){
             Arrays.fill(dp[i],-1);
         }
-        return countT(n,amount,coins,dp);
+        return countSO(n,amount,coins);
     }
-    public static int countT(int n, int T , int[] a, int[][] dp){
+    public static int countSO(int n, int T , int[] a){
+        int[] prev = new int[T+1];
+        int[] cur = new int[T+1];
         for(int t=0;t<=T;t++){
-            dp[0][t] = ((t%a[0]==0)?1:0);
+            prev[t] = ((t%a[0]==0)?1:0);
         }
         for(int idx=1;idx<n;idx++){
             for(int t=0;t<=T;t++){
-                int notTake = dp[idx-1][t];
+                int notTake = prev[t];
                 int take = 0;
                 if(a[idx]<=t){
-                    take = dp[idx][t-a[idx]];
+                    take = cur[t-a[idx]];
                 }
-                dp[idx][t] = take+notTake;
+                cur[t] = take+notTake;
             }
+            prev = cur.clone();
         }
-        return dp[n-1][T];
+        return prev[T];
     }
 }
