@@ -5,21 +5,22 @@ class Solution {
         for(int i=0;i<n;i++){
             Arrays.fill(dp[i],-1);
         }
-        return countR(coins.length-1,amount,coins,dp);
+        return countT(n,amount,coins,dp);
     }
-    public static int countR(int idx, int T , int[] a, int[][] dp){
-        if(idx==0){
-            return ((T%a[0]==0)?1:0);
+    public static int countT(int n, int T , int[] a, int[][] dp){
+        for(int t=0;t<=T;t++){
+            dp[0][t] = ((t%a[0]==0)?1:0);
         }
-        if(dp[idx][T]!=-1){
-            return dp[idx][T];
+        for(int idx=1;idx<n;idx++){
+            for(int t=0;t<=T;t++){
+                int notTake = dp[idx-1][t];
+                int take = 0;
+                if(a[idx]<=t){
+                    take = dp[idx][t-a[idx]];
+                }
+                dp[idx][t] = take+notTake;
+            }
         }
-        int notTake = countR(idx-1,T,a,dp);
-        int take = 0;
-        if(a[idx]<=T){
-            take = countR(idx,T-a[idx],a,dp);
-        }
-        dp[idx][T] = take+notTake;
-        return dp[idx][T];
+        return dp[n-1][T];
     }
 }
