@@ -2,27 +2,23 @@ class Solution {
     public int numDistinct(String s, String t) {
         int n = s.length();
         int m = t.length();
-        int[][] dp = new int[n+1][m+1];
-        for(int i=0;i<=n;i++){
-            Arrays.fill(dp[i],-1);
-        }
-        return countM(s,t,n,m,dp);
+        return countSO(s,t,n,m);
     }
-    public static int countM(String s , String t, int i, int j, int[][] dp){
-        if(j==0){
-            return 1;
+    public static int countSO(String s , String t, int n, int m){
+        int[] prev = new int[m+1];
+        int[] cur = new int[m+1];
+        prev[0] = 1;
+        for(int i=1;i<=n;i++){
+            cur[0] = 1;
+            for(int j=1;j<=m;j++){
+                if(s.charAt(i-1)==t.charAt(j-1)){
+                    cur[j] = prev[j-1]+prev[j];
+                }else{
+                    cur[j] = prev[j];
+                }
+            }
+            prev = cur.clone();
         }
-        if(i==0){
-            return 0;
-        }
-        if(dp[i][j]!=-1){
-            return dp[i][j];
-        }
-        if(s.charAt(i-1)==t.charAt(j-1)){
-            dp[i][j] = countM(s,t,i-1,j-1,dp)+countM(s,t,i-1,j,dp);
-        }else{
-            dp[i][j] = countM(s,t,i-1,j,dp);
-        }
-        return dp[i][j];
+        return prev[m];
     }
 }
