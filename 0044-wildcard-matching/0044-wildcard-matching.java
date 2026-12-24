@@ -7,31 +7,29 @@ class Solution {
         return compareR(p,s,n,m,dp);
     }
     public static boolean compareR(String s1, String s2 , int n , int m, Boolean[][] dp){
-        dp[0][0] = true;
-        for(int j=1;j<=m;j++){
-            dp[0][j] = false;
-        }
+        boolean[] prev = new boolean[m+1];
+        boolean[] cur = new boolean[m+1];
+        prev[0] = true;
         for(int i=1;i<=n;i++){
-            boolean flag = true;
+            cur[0] = true;
             for(int x=1;x<=i;x++){
                 if(s1.charAt(x-1)!='*'){
-                    flag = false;
+                    cur[0] = false;
                     break;
                 }
             }
-            dp[i][0] = flag;
-        }
-        for(int i=1;i<=n;i++){
             for(int j=1;j<=m;j++){
                 if(s1.charAt(i-1)==s2.charAt(j-1) || s1.charAt(i-1)=='?'){
-                    dp[i][j] = dp[i-1][j-1];
+                    cur[j] = prev[j-1];
                 }else if(s1.charAt(i-1)=='*'){
-                    dp[i][j] = dp[i-1][j] || dp[i][j-1];
+                    cur[j] = prev[j] || cur[j-1];
                 }else{
-                    dp[i][j] = false;
+                    cur[j] = false;
                 }
             }
+            prev = cur.clone();
+            cur = new boolean[m+1];
         }
-        return dp[n][m];
+        return prev[m];
     }
 }
