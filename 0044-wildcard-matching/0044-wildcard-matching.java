@@ -3,10 +3,10 @@ class Solution {
         int m = s.length();
         int n = p.length();
         //System.out.println(compareR(s,p,n,m));
-        Boolean[][] dp = new Boolean[n+1][m+1];
-        return compareR(p,s,n,m,dp);
+       // Boolean[][] dp = new Boolean[n+1][m+1];
+        return compareR(p,s,n,m);
     }
-    public static boolean compareR(String s1, String s2 , int n , int m, Boolean[][] dp){
+    public static boolean compareR(String s1, String s2 , int n , int m){
         boolean[] prev = new boolean[m+1];
         boolean[] cur = new boolean[m+1];
         prev[0] = true;
