@@ -6,23 +6,24 @@ class Solution {
         for(int i=0;i<=n;i++){
             Arrays.fill(dp[i],-1);
         }
-        return countM(word1,word2,n,m,dp);
+        return countT(word1,word2,n,m,dp);
     }
-    public static int countM(String s1, String s2, int i, int j, int[][] dp){
-        if(i==0){
-            return j;
+    public static int countT(String s1, String s2, int n, int m, int[][] dp){
+        for(int j=0;j<=m;j++){
+            dp[0][j]=j;
         }
-        if(j==0){
-            return i;
+        for(int i=0;i<=n;i++){
+            dp[i][0]=i;
         }
-        if(dp[i][j]!=-1){
-            return dp[i][j];
+        for(int i=1;i<=n;i++){
+            for(int j=1;j<=m;j++){
+                if(s1.charAt(i-1)==s2.charAt(j-1)){
+                    dp[i][j] = 0 + dp[i-1][j-1];
+                }else{
+                    dp[i][j] = Math.min(1+dp[i][j-1],Math.min(1+dp[i-1][j],1+dp[i-1][j-1]));
+                }
+            }
         }
-        if(s1.charAt(i-1)==s2.charAt(j-1)){
-            dp[i][j] = 0+countM(s1,s2,i-1,j-1,dp);
-        }else{
-            dp[i][j] = Math.min(1+countM(s1,s2,i,j-1,dp),Math.min(1+countM(s1,s2,i-1,j,dp),1+countM(s1,s2,i-1,j-1,dp)));
-        }
-        return dp[i][j];
+        return dp[n][m];
     }
 }
