@@ -6,6 +6,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | ------- |
 | [0062-unique-paths](https://github.com/Mahathi1601/LeetCode-Solutions/tree/master/0062-unique-paths) |
 | [0319-bulb-switcher](https://github.com/Mahathi1601/LeetCode-Solutions/tree/master/0319-bulb-switcher) |
+| [0672-bulb-switcher-ii](https://github.com/Mahathi1601/LeetCode-Solutions/tree/master/0672-bulb-switcher-ii) |
 ## Dynamic Programming
 |  |
 | ------- |
@@ -99,6 +100,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [0322-coin-change](https://github.com/Mahathi1601/LeetCode-Solutions/tree/master/0322-coin-change) |
+| [0672-bulb-switcher-ii](https://github.com/Mahathi1601/LeetCode-Solutions/tree/master/0672-bulb-switcher-ii) |
 ## Complete Knapsack
 |  |
 | ------- |
@@ -141,4 +143,12 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [0044-wildcard-matching](https://github.com/Mahathi1601/LeetCode-Solutions/tree/master/0044-wildcard-matching) |
+## Bit Manipulation
+|  |
+| ------- |
+| [0672-bulb-switcher-ii](https://github.com/Mahathi1601/LeetCode-Solutions/tree/master/0672-bulb-switcher-ii) |
+## Depth-First Search
+|  |
+| ------- |
+| [0672-bulb-switcher-ii](https://github.com/Mahathi1601/LeetCode-Solutions/tree/master/0672-bulb-switcher-ii) |
 <!---LeetCode Topics End-->
