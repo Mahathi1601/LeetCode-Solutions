@@ -1,19 +1,20 @@
 class Solution {
     public int maxProfit(int[] prices) {
         int n = prices.length;
-        int[][] dp = new int[n+2][2];
-        return findT(prices,n,dp);
+        return findSO(prices,n);
     }
-    public static int findT(int[] a, int n, int[][] dp){
+    public static int findSO(int[] a, int n){
+        int[] f1 = new int[2];
+        int[] f2 = new int[2];
+        int[] cur = new int[2];
         for(int ind=n-1;ind>=0;ind--){
-            for(int buy=0;buy<=1;buy++){
-                if(buy==1){
-                    dp[ind][buy] = Math.max(-a[ind]+dp[ind+1][0],0+dp[ind+1][1]);
-                }else{
-                    dp[ind][buy] = Math.max(a[ind]+dp[ind+2][1],0+dp[ind+1][0]);
-                }
-            }
+            cur[1] = Math.max(-a[ind]+f1[0],0+f1[1]);
+            cur[0] = Math.max(a[ind]+f2[1],0+f1[0]);
+            int[] temp = f2;
+            f2 = f1;
+            f1 = cur;
+            cur = temp;
         }
-        return dp[0][1];
+        return f1[1];
     }
 }
