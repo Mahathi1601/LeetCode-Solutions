@@ -1,36 +1,23 @@
 class Solution {
     public int maxProfit(int k, int[] prices) {
         int n = prices.length;
-        int[][][] dp = new int[n+1][2][k+1];
+        int[][] dp2 = new int[n][2*k];
         for(int i=0;i<n;i++){
-            for(int j=0;j<2;j++){
-                Arrays.fill(dp[i][j],-1);
-            }
+            Arrays.fill(dp2[i],-1);
         }
-        return findT(prices,n,k,dp);
+        return find2M(prices,n,dp2,0,0,k);
     }
-    public static int findT(int[] a ,int n, int k, int[][][] dp){
-        for(int ind=0;ind<n;ind++){
-            for(int buy=0;buy<=1;buy++){
-                dp[ind][buy][0] = 0;
-            }
+    public static int find2M(int[] a , int n, int[][] dp, int ind , int x, int k){
+        if(ind==n || x==2*k){
+            return 0;
         }
-        for(int buy=0;buy<=1;buy++){
-            for(int cap=1;cap<=k;cap++){
-                dp[n][buy][cap]=0;
-            }
+        if(dp[ind][x]!=-1){
+            return dp[ind][x];
         }
-        for(int ind=n-1;ind>=0;ind--){
-            for(int buy=0;buy<=1;buy++){
-                for(int cap=1;cap<=k;cap++){
-                    if(buy==1){
-                        dp[ind][buy][cap] = Math.max(-a[ind]+dp[ind+1][0][cap],0+dp[ind+1][1][cap]);
-                    }else{
-                        dp[ind][buy][cap] = Math.max(a[ind]+dp[ind+1][1][cap-1],0+dp[ind+1][0][cap]);
-                    }
-                }
-            }
+        if(x%2==0){
+            return dp[ind][x] = Math.max(-a[ind]+find2M(a,n,dp,ind+1,x+1,k),0+find2M(a,n,dp,ind+1,x,k));
+        }else{
+            return dp[ind][x] = Math.max(a[ind]+find2M(a,n,dp,ind+1,x+1,k),0+find2M(a,n,dp,ind+1,x,k));
         }
-        return dp[0][1][k];
     }
 }
