@@ -1,24 +1,23 @@
 class Solution {
     public int maxProfit(int[] prices) {
         int n = prices.length;
-        int[][][] dp = new int[n+1][2][3];
-        return findT(prices,n);
-    }
-    public static int findT(int[] a ,int n){
-        int[][] after = new int[2][3];
-        int[][] cur = new int[2][3];
-        for(int ind=n-1;ind>=0;ind--){
-            for(int buy=0;buy<=1;buy++){
-                for(int cap=1;cap<=2;cap++){
-                    if(buy==1){
-                        cur[buy][cap] = Math.max(-a[ind]+after[0][cap],0+after[1][cap]);
-                    }else{
-                        cur[buy][cap] = Math.max(a[ind]+after[1][cap-1],0+after[0][cap]);
-                    }
-                }
-            }
-            after = cur;
+        int[][] dp2 = new int[n][4];
+        for(int i=0;i<n;i++){
+            Arrays.fill(dp2[i],-1);
         }
-        return after[1][2];
+        return find2R(prices,n,dp2,0,0);
+    }
+    public static int find2R(int[] a , int n, int[][] dp, int ind , int x){
+        if(ind==n || x==4){
+            return 0;
+        }
+        if(dp[ind][x]!=-1){
+            return dp[ind][x];
+        }
+        if(x%2==0){
+            return dp[ind][x] = Math.max(-a[ind]+find2R(a,n,dp,ind+1,x+1),0+find2R(a,n,dp,ind+1,x));
+        }else{
+            return dp[ind][x] = Math.max(a[ind]+find2R(a,n,dp,ind+1,x+1),0+find2R(a,n,dp,ind+1,x));
+        }
     }
 }
