@@ -1,23 +1,20 @@
 class Solution {
     public int lengthOfLIS(int[] nums) {
         int n = nums.length;
-        return findM(nums,n);
+        int[] dp = new int[n];
+        Arrays.fill(dp,1);
+        return findM(nums,n,dp);
     }
-    public static int findM(int[] nums,int n){
-        int[] next = new int[n+1];
-        int[] cur = new int[n+1];
-        for(int ind=n-1;ind>=0;ind--){
-            for(int prev=ind-1;prev>=-1;prev--){
-                int len = 0+next[prev+1];
-                if(prev==-1 || nums[ind]>nums[prev]){
-                    len = Math.max(len,1+next[ind+1]);
+    public static int findM(int[] nums,int n, int[] dp){
+        int maxi = 1;
+        for(int ind=0;ind<n;ind++){
+            for(int prev=0;prev<ind;prev++){
+                if(nums[ind]>nums[prev]){
+                    dp[ind] = Math.max(dp[ind],1+dp[prev]);
                 }
-                cur[prev+1] = len;
             }
-            int[] temp = next;
-            next = cur;
-            cur = next;
+            maxi = Math.max(maxi,dp[ind]);
         }
-        return next[0];
+        return maxi;
     }
 }
