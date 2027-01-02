@@ -37,6 +37,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [1049-last-stone-weight-ii](https://github.com/Mahathi1601/LeetCode-Solutions/tree/master/1049-last-stone-weight-ii) |
 | [1092-shortest-common-supersequence](https://github.com/Mahathi1601/LeetCode-Solutions/tree/master/1092-shortest-common-supersequence) |
 | [1143-longest-common-subsequence](https://github.com/Mahathi1601/LeetCode-Solutions/tree/master/1143-longest-common-subsequence) |
+| [1277-count-square-submatrices-with-all-ones](https://github.com/Mahathi1601/LeetCode-Solutions/tree/master/1277-count-square-submatrices-with-all-ones) |
 | [1312-minimum-insertion-steps-to-make-a-string-palindrome](https://github.com/Mahathi1601/LeetCode-Solutions/tree/master/1312-minimum-insertion-steps-to-make-a-string-palindrome) |
 | [1463-cherry-pickup-ii](https://github.com/Mahathi1601/LeetCode-Solutions/tree/master/1463-cherry-pickup-ii) |
 | [2262-total-appeal-of-a-string](https://github.com/Mahathi1601/LeetCode-Solutions/tree/master/2262-total-appeal-of-a-string) |
@@ -64,6 +65,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0714-best-time-to-buy-and-sell-stock-with-transaction-fee](https://github.com/Mahathi1601/LeetCode-Solutions/tree/master/0714-best-time-to-buy-and-sell-stock-with-transaction-fee) |
 | [1048-longest-string-chain](https://github.com/Mahathi1601/LeetCode-Solutions/tree/master/1048-longest-string-chain) |
 | [1049-last-stone-weight-ii](https://github.com/Mahathi1601/LeetCode-Solutions/tree/master/1049-last-stone-weight-ii) |
+| [1277-count-square-submatrices-with-all-ones](https://github.com/Mahathi1601/LeetCode-Solutions/tree/master/1277-count-square-submatrices-with-all-ones) |
 | [1463-cherry-pickup-ii](https://github.com/Mahathi1601/LeetCode-Solutions/tree/master/1463-cherry-pickup-ii) |
 | [1961-check-if-string-is-a-prefix-of-array](https://github.com/Mahathi1601/LeetCode-Solutions/tree/master/1961-check-if-string-is-a-prefix-of-array) |
 | [2104-sum-of-subarray-ranges](https://github.com/Mahathi1601/LeetCode-Solutions/tree/master/2104-sum-of-subarray-ranges) |
@@ -72,6 +74,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [0063-unique-paths-ii](https://github.com/Mahathi1601/LeetCode-Solutions/tree/master/0063-unique-paths-ii) |
+| [1277-count-square-submatrices-with-all-ones](https://github.com/Mahathi1601/LeetCode-Solutions/tree/master/1277-count-square-submatrices-with-all-ones) |
 | [1463-cherry-pickup-ii](https://github.com/Mahathi1601/LeetCode-Solutions/tree/master/1463-cherry-pickup-ii) |
 ## Two Pointers
 |  |
